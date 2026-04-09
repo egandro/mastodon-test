@@ -10,7 +10,7 @@ services:
     healthcheck:
       test: ['CMD', 'pg_isready', '-U', 'postgres']
     volumes:
-      - ./postgres14:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     environment:
       - 'POSTGRES_HOST_AUTH_METHOD=trust'
 
@@ -22,7 +22,7 @@ services:
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
     volumes:
-      - ./redis:/data
+      - redis_data:/data
 
   web:
     image: ghcr.io/mastodon/mastodon:v4.5.8
@@ -40,7 +40,9 @@ services:
       - db
       - redis
     volumes:
-      - ./public/system:/mastodon/public/system
+      - system_data:/mastodon/public/system
+      - ./config/environments/production.rb:/opt/mastodon/config/environments/production.rb
+      - ./config/initializers/1_hosts.rb:/opt/mastodon/config/initializers/1_hosts.rb
 
   streaming:
     image: ghcr.io/mastodon/mastodon-streaming:v4.5.8
@@ -70,7 +72,9 @@ services:
       - external_network
       - internal_network
     volumes:
-      - ./public/system:/mastodon/public/system
+      - system_data:/mastodon/public/system
+      - ./config/environments/production.rb:/opt/mastodon/config/environments/production.rb
+      - ./config/initializers/1_hosts.rb:/opt/mastodon/config/initializers/1_hosts.rb
     healthcheck:
       test: ['CMD-SHELL', "ps aux | grep '[s]idekiq\ 8' || false"]
 
@@ -78,3 +82,8 @@ networks:
   external_network:
   internal_network:
     internal: true
+
+volumes:
+  postgres_data:
+  redis_data:
+  system_data:

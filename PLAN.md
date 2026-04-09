@@ -3,6 +3,10 @@
 ## Overview
 Standalone Mastodon v4.5.8 instance using Docker Compose, accessible via HTTP only (no SSL).
 
+## Reference
+- Official Mastodon Repo: https://github.com/mastodon/mastodon
+- Official docker-compose.yml: https://github.com/mastodon/mastodon/blob/main/docker-compose.yml
+
 ## Important: Development/Testing Purpose
 
 **This is NOT a production server** - it's a local/off-grid test environment for a developer.

@@ -1,7 +1,7 @@
-.PHONY: install start stop purge add-user
+.PHONY: prepare start stop purge add-user
 
-install:
-	./scripts/install.sh
+prepare:
+	./scripts/prepare.sh
 
 start:
 	docker-compose up -d
@@ -10,8 +10,8 @@ stop:
 	docker-compose down
 
 purge: stop
-	rm -rf postgres14 redis public/system
+	docker-compose down -v
 	rm -f .env
 
 add-user:
-	./scripts/add-user.sh $(LOGIN) $(EMAIL) $(PASSWORD)
+	./scripts/add-user.sh $(LOGIN) $(EMAIL)

@@ -2,9 +2,8 @@
 .env.production
 .env.local
 !.env.example
-public/system
-postgres14/
-redis/
+config/initializers/
+!config/environments/production.rb
 elasticsearch/
 priv-config/
 *.log

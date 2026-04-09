@@ -5,14 +5,14 @@ Local/off-grid Mastodon server for development and testing. No SSL, no email ver
 ## Quick Start
 
 ```bash
-# 1. Install
-make install
+# 1. Prepare
+make prepare
 
 # 2. Start
 make start
 
-# 3. Create user
-make add-user LOGIN=alice EMAIL=alice@example.com PASSWORD=secret
+# 3. Create user (password will be printed)
+make add-user LOGIN=alice EMAIL=alice@example.com
 
 # 4. Access
 open http://localhost:3000
@@ -22,20 +22,20 @@ open http://localhost:3000
 
 | Command | Description |
 |---------|-------------|
-| `make install` | Generate secrets, setup DB, compile assets |
+| `make prepare` | Generate secrets, setup DB, compile assets |
 | `make start` | Start all services |
 | `make stop` | Stop all services |
 | `make purge` | Stop and delete all data |
-| `make add-user LOGIN=x EMAIL=y PASSWORD=z` | Create a user |
+| `make add-user LOGIN=x EMAIL=y` | Create a user (password will be printed) |
 
 ## Manual Commands
 
 ```bash
-# Install
-./scripts/install.sh
+# Prepare
+./scripts/prepare.sh
 
-# Add user
-./scripts/add-user.sh <login> <email> <password>
+# Add user (password will be printed)
+./scripts/add-user.sh <login> <email>
 
 # Start/stop
 docker-compose up -d
