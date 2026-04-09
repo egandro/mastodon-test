@@ -1,5 +1,6 @@
 .env
-.env.*
+.env.production
+.env.local
 !.env.example
 public/system
 postgres14/

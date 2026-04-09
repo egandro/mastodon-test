@@ -44,8 +44,9 @@ docker-compose down
 
 ## Ports
 
-- Web: http://localhost:3000
-- Streaming: http://localhost:4000
+Configure via environment variables in `.env`:
+- `WEB_PORT` (default: 3000)
+- `STREAMING_PORT` (default: 4000)
 
 ## Reference
 
