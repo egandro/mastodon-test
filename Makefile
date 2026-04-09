@@ -1,7 +1,7 @@
-.PHONY: prepare start stop purge add-user
+.PHONY: setup start stop reset add-user
 
-prepare:
-	./scripts/prepare.sh
+setup:
+	./scripts/setup.sh
 
 start:
 	docker-compose up -d
@@ -9,9 +9,8 @@ start:
 stop:
 	docker-compose down
 
-purge: stop
+reset:
 	docker-compose down -v
-	rm -f .env
 
 add-user:
 	./scripts/add-user.sh $(LOGIN) $(EMAIL)

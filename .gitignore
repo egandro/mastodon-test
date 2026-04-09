@@ -2,7 +2,7 @@
 .env.production
 .env.local
 !.env.example
-config/initializers/
+config/initializers/1_hosts.rb
 !config/environments/production.rb
 elasticsearch/
 priv-config/

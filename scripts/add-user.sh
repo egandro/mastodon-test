@@ -6,6 +6,11 @@ if [ -z "$1" ] || [ -z "$2" ]; then
     exit 1
 fi
 
+if [ ! -f .env ]; then
+    echo "Error: .env not found. Run make setup first."
+    exit 1
+fi
+
 docker-compose run --rm -e USERNAME="$1" -e EMAIL="$2" web rails runner "
   password = SecureRandom.hex(16)
   account = Account.create!(username: ENV['USERNAME'])
