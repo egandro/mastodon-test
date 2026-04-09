@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+public/system
+postgres14/
+redis/
+elasticsearch/
+priv-config/
+*.log
+.DS_Store
