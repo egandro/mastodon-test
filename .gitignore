@@ -8,3 +8,4 @@ elasticsearch/
 priv-config/
 *.log
 .DS_Store
+node_modules/

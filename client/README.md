@@ -1,43 +1,48 @@
 # Mastodon Client
 
-Simple JavaScript client to post to Mastodon using the REST API.
-
-## Get an Access Token
-
-1. Log into your instance: **http://localhost:3000**
-2. Click your **avatar** (top right) → **Preferences**
-3. Left sidebar → **Development**
-4. Click **New Application**
-5. Fill in:
-   - **Application name**: `cli-client` (or whatever)
-   - **Redirect URI**: `urn:ietf:wg:oauth:2.0:oob`
-   - **Scopes**: check **write:statuses** (and **read** if you want)
-6. Click **Submit**
-7. Click on your newly created app
-8. Copy the **Access Token**
+JavaScript clients to post to Mastodon using the REST API.
 
 ## Setup
 
 ```bash
-export INSTANCE_URL=http://localhost:3000
-export MASTODON_ACCESS_TOKEN=your-token-here
+npm install
 ```
 
-## Post "hello world"
+Set environment variables:
 
 ```bash
-node post.js
+export INSTANCE_URL=http://localhost:3000
+export MASTODON_ACCESS_TOKEN=<your-token>
 ```
 
-Output:
-```
-Posted successfully!
-Status URL: http://localhost:3000/@bob/1234567890
+Get a token with:
+
+```bash
+make create-token LOGIN=alice
 ```
 
-## Post custom message
+## Scripts
 
-Edit `post.js` and change the text:
-```javascript
-const postData = JSON.stringify({ status: 'your message here' });
+
+### post.js — Post text
+
+```bash
+MASTODON_ACCESS_TOKEN=<token> node post.js
 ```
+
+Uses the `masto` npm library.
+
+### post_image.js — Post with image
+
+```bash
+# Random image from picsum.photos
+MASTODON_ACCESS_TOKEN=<token> node post_image.js
+
+# Custom image URL
+MASTODON_ACCESS_TOKEN=<token> node post_image.js https://picsum.photos/800/600.jpg
+
+# Local file
+MASTODON_ACCESS_TOKEN=<token> node post_image.js /path/to/image.jpg
+```
+
+Uses the `masto` library. Accepts an optional image URL or local file path as argument. Defaults to a random image from `https://picsum.photos/800/600.jpg`.

@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "dependencies": {
+    "masto": "^7.10.2"
+  }
+}
