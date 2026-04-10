@@ -22,11 +22,11 @@ const data = {
 const parts = [data.title, data.description].filter(v => v != null && v !== '');
 const checksum = createHash('sha256').update(parts.join(' ').trim()).digest('hex');
 
-function createSpoilerText(data, checksum) {
+function createStatus(data, checksum) {
   return `checksum: ${checksum}`;
 }
 
-function createStatus(data, checksum) {
+function createSpoilerText(data, checksum) {
   let lines = [];
   lines.push(data.title);
   lines.push('');
