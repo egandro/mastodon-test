@@ -22,18 +22,19 @@ const data = {
 const parts = [data.title, data.description].filter(v => v != null && v !== '');
 const checksum = createHash('sha256').update(parts.join(' ').trim()).digest('hex');
 
-function createSpoilerText(data, checksum) {
+function createStatus(data, checksum) {
   let lines = [];
-  lines.push(data.title);
-  lines.push(data.description);
+  lines.push(`Title: ${data.title}`);
+  lines.push(`Description: ${data.description}`);
   lines.push(`Published: ${data.pubDate}`);
   lines.push(`Link: ${data.link}`);
   lines.push(`GUID: ${data.guid}`);
   return lines.join('\n\n');
 }
 
-function createStatus(data, checksum) {
-  return `checksum: ${checksum}`;
+// no way to use html formating
+function createSpoilerText(data, checksum) {
+  return `${checksum}`;
 }
 
 if (dryRun) {
