@@ -53,3 +53,11 @@ MASTODON_ACCESS_TOKEN=<token> node post_media.js /path/to/photo.jpg
 ```
 
 Uses the `masto` library. Detects MIME type from file magic bytes. Accepts an optional media URL or local file path as argument. Defaults to a random image from `https://picsum.photos/800/600.jpg`.
+
+### post_extended.js — Post with idempotency key and hidden GUID
+
+```bash
+MASTODON_ACCESS_TOKEN=<token> node post_extended.js <text-key>
+```
+
+Uses the `masto` library. Takes a required text-key argument (e.g. a SHA256 checksum). Sets `Idempotency-Key` header to prevent duplicate posts and `spoiler_text` to `item-guid: <text-key>` for reference. Running with the same key twice returns the same post without creating a duplicate.
