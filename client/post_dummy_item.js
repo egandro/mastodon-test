@@ -29,19 +29,20 @@ function createStatus(data, checksum) {
   lines.push(`Published: ${data.pubDate}`);
   lines.push(`Link: ${data.link}`);
   lines.push(`GUID: ${data.guid}`);
+  lines.push(`Checksum: ${checksum}`);
   return lines.join('\n\n');
 }
 
-// no way to use html formating
+// no way to use html formatting
 function createSpoilerText(data, checksum) {
   return `${checksum}`;
 }
 
 if (dryRun) {
   console.log('--- Dry Run ---');
+  console.log('Checksum:', checksum);
   console.log('Status:', createStatus(data, checksum));
-  console.log('Spoiler:', createSpoilerText(data, checksum));
-  console.log('Idempotency-Key:', checksum);
+  // console.log('Spoiler:', createSpoilerText(data, checksum));
   process.exit(0);
 }
 
@@ -50,11 +51,11 @@ const masto = createRestAPIClient({
   accessToken: MASTODON_ACCESS_TOKEN,
 });
 
-console.log('Idempotency-Key:', checksum);
+console.log('Checksum:', checksum);
 const status = await masto.v1.statuses.create(
   {
     status: createStatus(data, checksum),
-    spoiler_text: createSpoilerText(data, checksum),
+    // spoiler_text: createSpoilerText(data, checksum),
   },
   {
     requestInit: {
@@ -63,7 +64,5 @@ const status = await masto.v1.statuses.create(
   },
 );
 
-console.log('Posted successfully!');
 console.log('Status URL:', status.url);
 console.log('Status ID:', status.id);
-console.log('Checksum:', checksum);
