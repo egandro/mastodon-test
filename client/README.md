@@ -20,7 +20,7 @@ Simple JavaScript client to post to Mastodon using the REST API.
 
 ```bash
 export INSTANCE_URL=http://localhost:3000
-export ACCESS_TOKEN=your-token-here
+export MASTODON_ACCESS_TOKEN=your-token-here
 ```
 
 ## Post "hello world"

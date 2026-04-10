@@ -17,15 +17,12 @@ docker-compose run --rm -e LOGIN="$1" web rails runner "
   abort 'User not found: ' + ENV['LOGIN'] unless account
   user = account.user
 
-  app = Doorkeeper::Application.find_or_create_by!(name: 'cli-client') do |a|
-    a.redirect_uri = 'urn:ietf:wg:oauth:2.0:oob'
-    a.scopes = 'read write'
-  end
+  app = Doorkeeper::Application.where(name: 'cli-client').first_or_create!(redirect_uri: 'urn:ietf:wg:oauth:2.0:oob', scopes: 'read write follow push', superapp: true)
 
   token = Doorkeeper::AccessToken.create!(
     resource_owner_id: user.id,
     application_id: app.id,
-    scopes: 'read write'
+    scopes: 'read write follow push'
   )
 
   puts token.token
