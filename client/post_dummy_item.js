@@ -13,7 +13,7 @@ if (!MASTODON_ACCESS_TOKEN) {
 
 const data = {
   guid: 'cd2eb0837c9b4c962c22d2ff8b5441b7b45805887f051d39bf133b583baf6860',
-  title: 'Test Item2',
+  title: 'Test Item',
   description: 'This is a test item',
   pubDate: 'Thu, 10 Apr 2026 12:00:00 +0000',
   link: 'https://example.com/test-item',
@@ -28,9 +28,10 @@ function createStatus(data, checksum) {
   lines.push(`Description: ${data.description}`);
   lines.push(`Published: ${data.pubDate}`);
   lines.push(`Link: ${data.link}`);
+  lines.push(`---`);
   lines.push(`GUID: ${data.guid}`);
   lines.push(`Checksum: ${checksum}`);
-  return lines.join('\n\n');
+  return lines.join('\n');
 }
 
 // no way to use html formatting
