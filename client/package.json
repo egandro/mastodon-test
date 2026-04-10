@@ -1,6 +1,7 @@
 {
   "type": "module",
   "dependencies": {
+    "file-type": "^20.4.1",
     "masto": "^7.10.2"
   }
 }

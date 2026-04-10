@@ -1,6 +1,7 @@
 import { createRestAPIClient } from 'masto';
+import { fileTypeFromBuffer } from 'file-type';
 import { readFile } from 'node:fs/promises';
-import { createWriteStream, writeFileSync, unlinkSync } from 'node:fs';
+import { createWriteStream, unlinkSync } from 'node:fs';
 import { basename } from 'node:path';
 import { get } from 'node:https';
 import { tmpdir } from 'node:os';
@@ -15,7 +16,7 @@ if (!MASTODON_ACCESS_TOKEN) {
   process.exit(1);
 }
 
-const imageSource = process.argv[2] || 'https://picsum.photos/800/600.jpg';
+const mediaSource = process.argv[2] || 'https://picsum.photos/800/600.jpg';
 
 const masto = createRestAPIClient({
   url: INSTANCE_URL,
@@ -23,7 +24,7 @@ const masto = createRestAPIClient({
 });
 
 async function download(url) {
-  const tmpPath = join(tmpdir(), `mastodon-upload-${Date.now()}.jpg`);
+  const tmpPath = join(tmpdir(), `mastodon-upload-${Date.now()}`);
   return new Promise((resolve, reject) => {
     get(url, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
@@ -40,30 +41,32 @@ async function download(url) {
 
 let filePath;
 
-if (imageSource.startsWith('http://') || imageSource.startsWith('https://')) {
-  console.log('Downloading image...');
-  filePath = await download(imageSource);
+if (mediaSource.startsWith('http://') || mediaSource.startsWith('https://')) {
+  console.log('Downloading media...');
+  filePath = await download(mediaSource);
 } else {
-  filePath = imageSource;
+  filePath = mediaSource;
 }
 
-console.log('Uploading image...');
+console.log('Uploading media...');
 const buffer = await readFile(filePath);
 const fileName = basename(filePath);
+const ft = await fileTypeFromBuffer(buffer);
+const mimeType = ft?.mime || 'image/jpeg';
 
 const attachment = await masto.v2.media.create({
-  file: new Blob([buffer], { type: 'image/jpeg' }),
+  file: new Blob([buffer], { type: mimeType }),
   filename: fileName,
   description: 'This is a random image',
 });
 
-if (filePath !== imageSource) {
-  try { unlinkSync(filePath); } catch { }
+if (filePath !== mediaSource) {
+  try { unlinkSync(filePath); } catch {}
 }
 
-console.log('Posting status with image...');
+console.log('Posting status with media...');
 const status = await masto.v1.statuses.create({
-  status: imageSource.startsWith('http') ? imageSource : 'check out this image!',
+  status: mediaSource.startsWith('http') ? mediaSource : 'check out this media!',
   mediaIds: [attachment.id],
 });
 

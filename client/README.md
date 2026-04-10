@@ -23,26 +23,33 @@ make create-token LOGIN=alice
 
 ## Scripts
 
-
-### post.js — Post text
+### post.cjs — Post text (zero dependencies)
 
 ```bash
-MASTODON_ACCESS_TOKEN=<token> node post.js
+MASTODON_ACCESS_TOKEN=<token> node post.cjs
+```
+
+Uses raw `http` module, no `npm install` needed.
+
+### post_with_lib.js — Post text (masto library)
+
+```bash
+MASTODON_ACCESS_TOKEN=<token> node post_with_lib.js
 ```
 
 Uses the `masto` npm library.
 
-### post_image.js — Post with image
+### post_media.js — Post with image or video
 
 ```bash
 # Random image from picsum.photos
-MASTODON_ACCESS_TOKEN=<token> node post_image.js
+MASTODON_ACCESS_TOKEN=<token> node post_media.js
 
 # Custom image URL
-MASTODON_ACCESS_TOKEN=<token> node post_image.js https://picsum.photos/800/600.jpg
+MASTODON_ACCESS_TOKEN=<token> node post_media.js https://picsum.photos/800/600.jpg
 
 # Local file
-MASTODON_ACCESS_TOKEN=<token> node post_image.js /path/to/image.jpg
+MASTODON_ACCESS_TOKEN=<token> node post_media.js /path/to/photo.jpg
 ```
 
-Uses the `masto` library. Accepts an optional image URL or local file path as argument. Defaults to a random image from `https://picsum.photos/800/600.jpg`.
+Uses the `masto` library. Detects MIME type from file magic bytes. Accepts an optional media URL or local file path as argument. Defaults to a random image from `https://picsum.photos/800/600.jpg`.
