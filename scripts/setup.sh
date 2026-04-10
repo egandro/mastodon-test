@@ -9,12 +9,6 @@ if [ ! -f .env ]; then
     exit 1
 fi
 
-if ! grep -q '^SECRET_KEY_BASE=' .env || grep -q 'you_need_to_create_keys' .env; then
-    echo "Error: Secrets not generated in .env."
-    echo "  ./scripts/create-secrets.sh >> .env"
-    exit 1
-fi
-
 echo "Pulling docker images..."
 docker-compose pull
 
@@ -29,3 +23,9 @@ docker-compose run --rm web bin/tootctl settings registrations open
 
 echo ""
 echo "Installation complete. Go to http://localhost:3000"
+
+
+echo ""
+echo "make add-user LOGIN=alice EMAIL=alice@example.com"
+echo "make create-token LOGIN=alice"
+

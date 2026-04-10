@@ -14,11 +14,21 @@ cp .env.example .env
 # 3. Setup (pull images, start services, init DB, open registrations)
 make setup
 
-# 4. Create user (password will be printed)
+# 4. Create user + get API token
 make add-user LOGIN=alice EMAIL=alice@example.com
+make create-token LOGIN=alice
 
-# 5. Access
+# 5. Post a message
+ACCESS_TOKEN=<token-from-step-4> node client/post.js
+
+# 6. Access
 open http://localhost:3000
+```
+
+## One-Liner: Create alice@example.com User + Token
+
+```bash
+make add-user LOGIN=alice EMAIL=alice@example.com && make create-token LOGIN=alice
 ```
 
 ## Commands
@@ -30,6 +40,7 @@ open http://localhost:3000
 | `make stop` | Stop all services |
 | `make reset` | Stop and delete all data |
 | `make add-user LOGIN=x EMAIL=y` | Create a user (password will be printed) |
+| `make create-token LOGIN=x` | Create an API access token for a user |
 
 ## Ports
 

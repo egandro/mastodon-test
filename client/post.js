@@ -1,11 +1,11 @@
 const http = require('http');
 
 const INSTANCE_URL = process.env.INSTANCE_URL || 'http://localhost:3000';
-const ACCESS_TOKEN = process.env.ACCESS_TOKEN;
+const MASTODON_ACCESS_TOKEN = process.env.MASTODON_ACCESS_TOKEN;
 
-if (!ACCESS_TOKEN) {
-  console.error('Error: ACCESS_TOKEN environment variable not set');
-  console.error('Run: export ACCESS_TOKEN=<your-access-token>');
+if (!MASTODON_ACCESS_TOKEN) {
+  console.error('Error: MASTODON_ACCESS_TOKEN environment variable not set');
+  console.error('Run: export MASTODON_ACCESS_TOKEN=<your-access-token>');
   process.exit(1);
 }
 
@@ -20,7 +20,7 @@ const options = {
   path: '/api/v1/statuses',
   method: 'POST',
   headers: {
-    'Authorization': `Bearer ${ACCESS_TOKEN}`,
+    'Authorization': `Bearer ${MASTODON_ACCESS_TOKEN}`,
     'Content-Type': 'application/json',
     'Content-Length': Buffer.byteLength(postData)
   }
