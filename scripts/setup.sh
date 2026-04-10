@@ -2,8 +2,16 @@
 set -e
 
 if [ ! -f .env ]; then
-    echo "Error: .env not found. Copy .env.example to .env and edit it first."
+    echo "Error: .env not found."
     echo "  cp .env.example .env"
+    echo "  ./scripts/create-secrets.sh >> .env"
+    echo "  Then edit .env to customize ports/setting before running setup."
+    exit 1
+fi
+
+if ! grep -q '^SECRET_KEY_BASE=' .env || grep -q 'you_need_to_create_keys' .env; then
+    echo "Error: Secrets not generated in .env."
+    echo "  ./scripts/create-secrets.sh >> .env"
     exit 1
 fi
 

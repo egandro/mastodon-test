@@ -5,16 +5,19 @@ Local/off-grid Mastodon server for development and testing. No SSL, no email ver
 ## Quick Start
 
 ```bash
-# 1. Prepare
-make prepare
+# 1. Create .env from template
+cp .env.example .env
+./scripts/create-secrets.sh >> .env
 
-# 2. Start
-make start
+# 2. Edit .env to customize ports/settings if needed
 
-# 3. Create user (password will be printed)
+# 3. Setup (pull images, start services, init DB, open registrations)
+make setup
+
+# 4. Create user (password will be printed)
 make add-user LOGIN=alice EMAIL=alice@example.com
 
-# 4. Access
+# 5. Access
 open http://localhost:3000
 ```
 
@@ -22,31 +25,19 @@ open http://localhost:3000
 
 | Command | Description |
 |---------|-------------|
-| `make prepare` | Generate secrets, setup DB, compile assets |
+| `make setup` | Pull images, start services, init DB, open registrations |
 | `make start` | Start all services |
 | `make stop` | Stop all services |
-| `make purge` | Stop and delete all data |
+| `make reset` | Stop and delete all data |
 | `make add-user LOGIN=x EMAIL=y` | Create a user (password will be printed) |
-
-## Manual Commands
-
-```bash
-# Prepare
-./scripts/prepare.sh
-
-# Add user (password will be printed)
-./scripts/add-user.sh <login> <email>
-
-# Start/stop
-docker-compose up -d
-docker-compose down
-```
 
 ## Ports
 
-Configure via environment variables in `.env`:
+Configure via `.env`:
 - `WEB_PORT` (default: 3000)
 - `STREAMING_PORT` (default: 4000)
+
+If you change ports, also update `WEB_DOMAIN`, `LOCAL_DOMAIN`, and `STREAMING_API_BASE_URL`.
 
 ## Reference
 
