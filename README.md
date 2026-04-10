@@ -44,6 +44,8 @@ make add-user LOGIN=alice EMAIL=alice@example.com && make create-token LOGIN=ali
 | `make reset` | Stop and delete all data |
 | `make add-user LOGIN=x EMAIL=y` | Create a user (password will be printed) |
 | `make create-token LOGIN=x` | Create an API access token for a user |
+| `make delete-post STATUS_ID=x` | Delete a post by status ID (also clears idempotency key) |
+| `make clear-idempotency CHECKSUM=x` | Clear idempotency cache key to allow re-posting |
 
 ## Ports
 

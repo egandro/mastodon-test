@@ -1,4 +1,4 @@
-.PHONY: setup start stop reset add-user create-token
+.PHONY: setup start stop reset add-user create-token delete-post clear-idempotency
 
 setup:
 	./scripts/setup.sh
@@ -17,3 +17,9 @@ add-user:
 
 create-token:
 	./scripts/create-token.sh $(LOGIN)
+
+delete-post:
+	./scripts/delete-post.sh $(STATUS_ID)
+
+clear-idempotency:
+	./scripts/clear-idempotency.sh $(CHECKSUM)
