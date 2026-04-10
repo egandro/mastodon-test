@@ -22,22 +22,18 @@ const data = {
 const parts = [data.title, data.description].filter(v => v != null && v !== '');
 const checksum = createHash('sha256').update(parts.join(' ').trim()).digest('hex');
 
-function createStatus(data, checksum) {
-  return `checksum: ${checksum}`;
-}
-
 function createSpoilerText(data, checksum) {
   let lines = [];
   lines.push(data.title);
-  lines.push('');
   lines.push(data.description);
-  lines.push('');
   lines.push(`Published: ${data.pubDate}`);
   lines.push(`Link: ${data.link}`);
-  lines.push('');
   lines.push(`GUID: ${data.guid}`);
-  lines.push(`Checksum: ${checksum}`);
-  return lines.join('\n');
+  return lines.join('\n\n');
+}
+
+function createStatus(data, checksum) {
+  return `checksum: ${checksum}`;
 }
 
 if (dryRun) {
