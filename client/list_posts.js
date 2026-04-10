@@ -26,6 +26,7 @@ const masto = createRestAPIClient({
 
 const account = await masto.v1.accounts.lookup({ acct });
 
+// 48h
 const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000);
 const posts = [];
 
