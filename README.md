@@ -24,7 +24,13 @@ MASTODON_ACCESS_TOKEN=<token-from-step-4> node client-js/post.cjs
 # 6. Or post with media
 MASTODON_ACCESS_TOKEN=<token-from-step-4> node client-js/post_media.js
 
-# 7. Access
+# 7. Or use Go clients (first: cd client-go && make build)
+MASTODON_ACCESS_TOKEN=<token-from-step-4> ./client-go/post
+
+# 8. List posts from a user (Go)
+MASTODON_ACCESS_TOKEN=<token-from-step-4> ./client-go/list_posts @alice
+
+# 9. Access
 open http://localhost:3000
 ```
 

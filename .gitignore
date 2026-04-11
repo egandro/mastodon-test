@@ -9,3 +9,10 @@ priv-config/
 *.log
 .DS_Store
 node_modules/
+
+# Go binaries
+client-go/post
+client-go/post_extended
+client-go/post_media
+client-go/post_dummy_item
+client-go/list_posts
