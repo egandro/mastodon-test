@@ -61,3 +61,17 @@ MASTODON_ACCESS_TOKEN=<token> node post_extended.js <text-key>
 ```
 
 Uses the `masto` library. Takes a required text-key argument (e.g. a SHA256 checksum). Sets `Idempotency-Key` header to prevent duplicate posts and `spoiler_text` to `item-guid: <text-key>` for reference. Running with the same key twice returns the same post without creating a duplicate.
+
+### post_dummy_item.js — Post with hidden item GUID
+
+```bash
+MASTODON_ACCESS_TOKEN=<token> node post_dummy_item.js
+```
+
+### list_posts.js — List recent posts from a user
+
+```bash
+MASTODON_ACCESS_TOKEN=<token> node list_posts.js @alice
+```
+
+Outputs JSON to stdout with all posts from the last 48 hours. Each post includes `id`, `content` (raw HTML), and `createdAt`. If a post has a `spoilerText`, it is included as well.

@@ -19,10 +19,10 @@ make add-user LOGIN=alice EMAIL=alice@example.com
 make create-token LOGIN=alice
 
 # 5. Post a message
-MASTODON_ACCESS_TOKEN=<token-from-step-4> node client/post.cjs
+MASTODON_ACCESS_TOKEN=<token-from-step-4> node client-js/post.cjs
 
 # 6. Or post with media
-MASTODON_ACCESS_TOKEN=<token-from-step-4> node client/post_media.js
+MASTODON_ACCESS_TOKEN=<token-from-step-4> node client-js/post_media.js
 
 # 7. Access
 open http://localhost:3000
